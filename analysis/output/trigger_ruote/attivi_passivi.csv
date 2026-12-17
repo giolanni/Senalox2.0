@@ -56,11 +56,11 @@ Roma 90;2024;passivo;126;34;56;25;9;2;0;0
 Roma 90;2025;attivo;62;24;24;13;1;0;0;0
 Roma 90;2025;passivo;146;65;49;25;6;1;0;0
 Roma 90;2026;attivo;68;26;31;8;2;0;1;0
-Roma 90;2026;passivo;130;37;68;22;3;0;0;0
+Roma 90;2026;passivo;132;37;70;22;3;0;0;0
 Roma 90;New mode;attivo;1074;419;434;184;35;1;1;0
-Roma 90;New mode;passivo;1818;679;770;293;71;5;0;0
+Roma 90;New mode;passivo;1820;679;772;293;71;5;0;0
 Roma 90;Overall;attivo;1671;629;672;300;63;6;1;0
-Roma 90;Overall;passivo;2637;955;1125;446;103;8;0;0
+Roma 90;Overall;passivo;2639;955;1127;446;103;8;0;0
 Roma 90;Pre 2009-07;attivo;597;210;238;116;28;5;0;0
 Roma 90;Pre 2009-07;passivo;819;276;355;153;32;3;0;0
 Palermo 90;1998;attivo;22;4;8;7;0;2;1;0
@@ -120,11 +120,11 @@ Palermo 90;2024;passivo;97;35;42;16;4;0;0;0
 Palermo 90;2025;attivo;108;41;40;25;1;1;0;0
 Palermo 90;2025;passivo;100;28;48;20;3;1;0;0
 Palermo 90;2026;attivo;73;21;37;12;2;1;0;0
-Palermo 90;2026;passivo;125;42;57;22;4;0;0;0
+Palermo 90;2026;passivo;127;42;58;23;4;0;0;0
 Palermo 90;New mode;attivo;1342;529;563;203;40;7;0;0
-Palermo 90;New mode;passivo;1550;594;651;253;47;5;0;0
+Palermo 90;New mode;passivo;1552;594;652;254;47;5;0;0
 Palermo 90;Overall;attivo;1867;704;802;291;57;11;2;0
-Palermo 90;Overall;passivo;2441;917;1025;412;80;7;0;0
+Palermo 90;Overall;passivo;2443;917;1026;413;80;7;0;0
 Palermo 90;Pre 2009-07;attivo;525;175;239;88;17;4;2;0
 Palermo 90;Pre 2009-07;passivo;891;323;374;159;33;2;0;0
 Napoli 90;1998;attivo;48;9;20;16;3;0;0;0
@@ -184,11 +184,11 @@ Napoli 90;2024;passivo;99;36;45;15;3;0;0;0
 Napoli 90;2025;attivo;97;31;42;19;5;0;0;0
 Napoli 90;2025;passivo;111;46;49;12;3;1;0;0
 Napoli 90;2026;attivo;95;33;40;21;0;1;0;0
-Napoli 90;2026;passivo;103;49;31;18;4;1;0;0
+Napoli 90;2026;passivo;105;49;33;18;4;1;0;0
 Napoli 90;New mode;attivo;1253;453;546;203;44;7;0;0
-Napoli 90;New mode;passivo;1639;651;669;267;47;4;1;0
+Napoli 90;New mode;passivo;1641;651;671;267;47;4;1;0
 Napoli 90;Overall;attivo;1807;643;771;316;65;12;0;0
-Napoli 90;Overall;passivo;2501;955;1043;422;74;6;1;0
+Napoli 90;Overall;passivo;2503;955;1045;422;74;6;1;0
 Napoli 90;Pre 2009-07;attivo;554;190;225;113;21;5;0;0
 Napoli 90;Pre 2009-07;passivo;862;304;374;155;27;2;0;0
 Milano 90;1998;attivo;55;17;25;11;2;0;0;0
@@ -248,11 +248,11 @@ Milano 90;2024;passivo;123;45;57;16;5;0;0;0
 Milano 90;2025;attivo;66;29;27;8;1;1;0;0
 Milano 90;2025;passivo;142;48;62;26;5;1;0;0
 Milano 90;2026;attivo;70;24;30;11;4;1;0;0
-Milano 90;2026;passivo;128;50;54;18;5;1;0;0
+Milano 90;2026;passivo;130;51;54;19;5;1;0;0
 Milano 90;New mode;attivo;1117;433;458;183;35;8;0;0
-Milano 90;New mode;passivo;1775;675;734;291;70;4;1;0
+Milano 90;New mode;passivo;1777;676;734;292;70;4;1;0
 Milano 90;Overall;attivo;1751;679;703;294;64;11;0;0
-Milano 90;Overall;passivo;2557;971;1051;428;97;7;3;0
+Milano 90;Overall;passivo;2559;972;1051;429;97;7;3;0
 Milano 90;Pre 2009-07;attivo;634;246;245;111;29;3;0;0
 Milano 90;Pre 2009-07;passivo;782;296;317;137;27;3;2;0
 Firenze 90;1998;attivo;36;5;18;11;0;2;0;0
@@ -312,11 +312,11 @@ Firenze 90;2024;passivo;134;60;50;18;5;1;0;0
 Firenze 90;2025;attivo;82;28;32;17;4;1;0;0
 Firenze 90;2025;passivo;126;52;48;24;2;0;0;0
 Firenze 90;2026;attivo;57;19;31;6;1;0;0;0
-Firenze 90;2026;passivo;141;57;56;19;8;1;0;0
+Firenze 90;2026;passivo;143;58;56;20;8;1;0;0
 Firenze 90;New mode;attivo;1203;487;476;202;34;4;0;0
-Firenze 90;New mode;passivo;1689;651;693;289;50;5;1;0
+Firenze 90;New mode;passivo;1691;652;693;290;50;5;1;0
 Firenze 90;Overall;attivo;1758;673;704;312;62;7;0;0
-Firenze 90;Overall;passivo;2550;954;1066;442;81;6;1;0
+Firenze 90;Overall;passivo;2552;955;1066;443;81;6;1;0
 Firenze 90;Pre 2009-07;attivo;555;186;228;110;28;3;0;0
 Firenze 90;Pre 2009-07;passivo;861;303;373;153;31;1;0;0
 Bari 90;1998;attivo;28;10;8;8;2;0;0;0
@@ -376,11 +376,11 @@ Bari 90;2024;passivo;130;49;45;31;5;0;0;0
 Bari 90;2025;attivo;52;22;20;9;1;0;0;0
 Bari 90;2025;passivo;156;58;67;28;3;0;0;0
 Bari 90;2026;attivo;77;30;34;11;2;0;0;0
-Bari 90;2026;passivo;121;44;57;17;3;0;0;0
+Bari 90;2026;passivo;123;44;58;18;3;0;0;0
 Bari 90;New mode;attivo;1148;449;484;177;37;1;0;0
-Bari 90;New mode;passivo;1744;696;709;274;59;6;0;0
+Bari 90;New mode;passivo;1746;696;710;275;59;6;0;0
 Bari 90;Overall;attivo;1722;661;700;298;60;3;0;0
-Bari 90;Overall;passivo;2586;1024;1045;423;85;9;0;0
+Bari 90;Overall;passivo;2588;1024;1046;424;85;9;0;0
 Bari 90;Pre 2009-07;attivo;574;212;216;121;23;2;0;0
 Bari 90;Pre 2009-07;passivo;842;328;336;149;26;3;0;0
 Venezia 90;1998;attivo;33;10;16;7;0;0;0;0
@@ -440,11 +440,11 @@ Venezia 90;2024;passivo;136;48;60;18;8;2;0;0
 Venezia 90;2025;attivo;86;32;37;14;3;0;0;0
 Venezia 90;2025;passivo;122;45;52;20;3;2;0;0
 Venezia 90;2026;attivo;54;22;27;4;1;0;0;0
-Venezia 90;2026;passivo;144;52;57;25;8;2;0;0
+Venezia 90;2026;passivo;146;53;57;26;8;2;0;0
 Venezia 90;New mode;attivo;1125;420;466;198;39;2;0;0
-Venezia 90;New mode;passivo;1767;688;726;276;66;10;1;0
+Venezia 90;New mode;passivo;1769;689;726;277;66;10;1;0
 Venezia 90;Overall;attivo;1674;632;678;305;57;2;0;0
-Venezia 90;Overall;passivo;2634;1018;1076;417;104;16;3;0
+Venezia 90;Overall;passivo;2636;1019;1076;418;104;16;3;0
 Venezia 90;Pre 2009-07;attivo;549;212;212;107;18;0;0;0
 Venezia 90;Pre 2009-07;passivo;867;330;350;141;38;6;2;0
 Milano 10 libro;1998;attivo;62;17;21;19;5;0;0;0
@@ -504,11 +504,11 @@ Milano 10 libro;2024;passivo;129;46;47;31;5;0;0;0
 Milano 10 libro;2025;attivo;97;37;38;17;4;1;0;0
 Milano 10 libro;2025;passivo;111;46;47;14;4;0;0;0
 Milano 10 libro;2026;attivo;116;38;44;27;5;2;0;0
-Milano 10 libro;2026;passivo;82;28;38;11;5;0;0;0
+Milano 10 libro;2026;passivo;84;28;40;11;5;0;0;0
 Milano 10 libro;New mode;attivo;1187;447;492;199;45;4;0;0
-Milano 10 libro;New mode;passivo;1705;644;707;294;58;2;0;0
+Milano 10 libro;New mode;passivo;1707;644;709;294;58;2;0;0
 Milano 10 libro;Overall;attivo;1764;664;714;305;75;6;0;0
-Milano 10 libro;Overall;passivo;2544;953;1048;439;97;7;0;0
+Milano 10 libro;Overall;passivo;2546;953;1050;439;97;7;0;0
 Milano 10 libro;Pre 2009-07;attivo;577;217;222;106;30;2;0;0
 Milano 10 libro;Pre 2009-07;passivo;839;309;341;145;39;5;0;0
 Milano 10 Excel;1998;attivo;62;19;21;19;3;0;0;0
@@ -568,10 +568,10 @@ Milano 10 Excel;2024;passivo;129;49;43;31;5;1;0;0
 Milano 10 Excel;2025;attivo;97;37;41;15;3;1;0;0
 Milano 10 Excel;2025;passivo;111;42;51;14;4;0;0;0
 Milano 10 Excel;2026;attivo;116;38;45;26;6;1;0;0
-Milano 10 Excel;2026;passivo;82;28;37;12;5;0;0;0
+Milano 10 Excel;2026;passivo;84;29;37;13;5;0;0;0
 Milano 10 Excel;New mode;attivo;1187;443;502;192;44;6;0;0
-Milano 10 Excel;New mode;passivo;1705;633;716;295;57;4;0;0
+Milano 10 Excel;New mode;passivo;1707;634;716;296;57;4;0;0
 Milano 10 Excel;Overall;attivo;1764;662;727;297;71;7;0;0
-Milano 10 Excel;Overall;passivo;2544;946;1051;448;88;10;1;0
+Milano 10 Excel;Overall;passivo;2546;947;1051;449;88;10;1;0
 Milano 10 Excel;Pre 2009-07;attivo;577;219;225;105;27;1;0;0
 Milano 10 Excel;Pre 2009-07;passivo;839;313;335;153;31;6;1;0
