@@ -33,7 +33,7 @@ def carica_quadro():
 
 
 class Sestine:
-    """Campiona combinazioni distinte. Decodifica solo la pagina visualizzata."""
+    """Campiona combinazioni distinte per un metodo."""
     def __init__(self, pool, quantita):
         self.fissi = tuple(pool) if len(pool) == 2 else ()
         self.scelte = sorted(set(range(1, 91)) - set(pool)) if self.fissi else sorted(pool)
@@ -82,11 +82,8 @@ class WheelPage(ttk.Frame):
         self.stats, self.attivi = [], {}
         self.lotto = self.se = None
         self.coda = Queue()
-        self.lotti = {}
-        self.ticket = None
-        self.pagina = 0
         self.periodo = tk.StringVar()
-        self.quantita = tk.StringVar(value='3')
+        self.quantita = tk.StringVar(value='1')
         style = ttk.Style(self)
         style.configure('Ruote.Treeview', rowheight=28, font=('Segoe UI',10))
         style.configure('Ruote.Treeview.Heading', font=('Segoe UI',9,'bold'))
@@ -132,35 +129,45 @@ class WheelPage(ttk.Frame):
         self.elenco.bind('<Double-1>',lambda _: self.apri_generatore())
         self.prova = ttk.Label(attivi,wraplength=560)
         self.prova.pack(anchor='w',pady=6)
-        self.apri = ttk.Button(attivi,text='Genera sestine per questo metodo',command=self.apri_generatore)
+        self.apri = ttk.Button(attivi,text='Apri generatore sestine',command=self.apri_generatore)
         self.apri.pack(anchor='w')
         self.apri.state(['disabled'])
-        ttk.Label(gioco,text='Sestine per il metodo',font=('Segoe UI',14,'bold')).pack(anchor='w',pady=(0,7))
-        self.selettore = ttk.Combobox(gioco,state='readonly',width=34)
-        self.selettore.pack(anchor='w')
-        self.selettore.bind('<<ComboboxSelected>>',self.seleziona)
-        self.dettaglio = ttk.Label(gioco)
-        self.dettaglio.pack(anchor='w',pady=(10,4))
-        self.pool_label = tk.Label(gioco,anchor='w',bg='#173952',fg='white',
-                                   font=('Segoe UI',13,'bold'),padx=12,pady=8)
-        self.pool_label.pack(fill='x')
-        self.modalita = ttk.Label(gioco,wraplength=540)
-        self.modalita.pack(anchor='w',pady=5)
+        ttk.Label(gioco, text='Trigger attivi', font=('Segoe UI',14,'bold')).pack(anchor='w')
+        self.riepilogo_attivi = ttk.Label(gioco, text='Caricamento trigger…')
+        self.riepilogo_attivi.pack(anchor='w', pady=(3,0))
+        self.elenco_generatore = tabella(gioco, [('Metodo',150), ('Prossimo colpo',110),
+                                                 ('Numeri del metodo',330)], 4)
+        # L'elenco usa uno spazio limitato, lasciando il resto al testo copiabile.
+        self.elenco_generatore.master.pack_configure(expand=False)
+        self.elenco_generatore.column('Numeri del metodo', anchor='w')
         barra = ttk.Frame(gioco)
-        barra.pack(fill='x')
-        ttk.Label(barra,text='Numero di sestine').pack(side='left')
-        ttk.Entry(barra,textvariable=self.quantita,width=7).pack(side='left',padx=7)
-        self.genera = ttk.Button(barra,text='Genera sestine',command=self.genera_sestine)
+        barra.pack(fill='x', pady=(12,8))
+        ttk.Label(barra, text='Sestine per ogni trigger').pack(side='left')
+        campo_quantita = ttk.Entry(barra, textvariable=self.quantita, width=7)
+        campo_quantita.pack(side='left', padx=7)
+        self.genera = ttk.Button(barra, text='Genera sestine', command=self.genera_sestine)
         self.genera.pack(side='left')
-        self.sestine = tabella(gioco,[('Sestina',64)]+[(f'{i}°',55) for i in range(1,7)],5)
-        foot = ttk.Frame(gioco)
-        foot.pack(fill='x',pady=(5,0))
-        self.contatore = ttk.Label(foot)
-        self.contatore.pack(side='left')
-        self.avanti = ttk.Button(foot,text='Successive ›',command=lambda:self.mostra_pagina(1))
-        self.avanti.pack(side='right')
-        self.indietro = ttk.Button(foot,text='‹ Precedenti',command=lambda:self.mostra_pagina(-1))
-        self.indietro.pack(side='right')
+        self.genera.state(['disabled'])
+        campo_quantita.bind('<Return>', lambda _: self.genera.invoke())
+
+        intestazione = ttk.Frame(gioco)
+        intestazione.pack(fill='x')
+        ttk.Label(intestazione, text='Sestine generate', font=('Segoe UI',12,'bold')).pack(side='left')
+        self.copia = ttk.Button(intestazione, text='Copia tutto', command=self.copia_sestine)
+        self.copia.pack(side='right')
+        self.copia.state(['disabled'])
+        box = ttk.Frame(gioco)
+        box.pack(fill='both', expand=True, pady=(6,0))
+        self.sestine = tk.Text(box, height=5, wrap='word', font=('Consolas',11),
+                              padx=10, pady=8, background='white', state='disabled')
+        scroll = ttk.Scrollbar(box, orient='vertical', command=self.sestine.yview)
+        self.sestine.configure(yscrollcommand=scroll.set)
+        scroll.pack(side='right', fill='y')
+        self.sestine.pack(fill='both', expand=True)
+        self.sestine.bind('<Control-a>', self.seleziona_testo)
+        self.sestine.bind('<Control-A>', self.seleziona_testo)
+        self.contatore = ttk.Label(gioco, text='Scegli quante sestine generare per ciascun trigger.')
+        self.contatore.pack(anchor='w', pady=(5,0))
         filtri = ttk.Frame(storico)
         filtri.pack(fill='x')
         ttk.Label(filtri,text='Periodo').pack(side='left')
@@ -174,11 +181,11 @@ class WheelPage(ttk.Frame):
         self.storico.bind('<<TreeviewSelect>>',self.dettaglio_storico)
         self.sintesi = ttk.Label(storico,wraplength=550,justify='left')
         self.sintesi.pack(anchor='w',pady=(6,0))
-        self.seleziona()
         self.refresh()
 
     def refresh(self):
         self.aggiorna.state(['disabled'])
+        self.genera.state(['disabled'])
         self.info.configure(text='Aggiornamento degli archivi in corso…')
         def worker():
             try:
@@ -197,6 +204,8 @@ class WheelPage(ttk.Frame):
         self.aggiorna.state(['!disabled'])
         if isinstance(dati,Exception):
             self.info.configure(text='Aggiornamento fallito.' + (f' Ultimi dati al {min(self.lotto,self.se):%d/%m/%Y}.' if self.lotto else ''))
+            if self.attivi:
+                self.genera.state(['!disabled'])
             messagebox.showerror('Aggiornamento trigger',str(dati),parent=self)
             return
         self.lotto,self.se,self.stats,self.attivi,self.risultati = dati
@@ -216,15 +225,11 @@ class WheelPage(ttk.Frame):
         if nomi_attivi:
             self.elenco.selection_set(precedente[0] if precedente and precedente[0] in nomi_attivi else nomi_attivi[0])
         self.scegli_attivo()
-        nomi = sorted(self.attivi)
-        self.selettore.configure(values=nomi)
-        if self.selettore.get() not in nomi:
-            self.selettore.set(nomi[0] if nomi else '')
+        self.mostra_attivi_generatore()
         anni = sorted({r['Periodo'] for r in self.stats if r['Periodo'].isdigit()},reverse=True)
         if not self.periodo.get():
             self.periodo.set(str(min(self.lotto,self.se).year))
         self.periodi.configure(values=['Dal luglio 2009','Tutto lo storico',*anni])
-        self.seleziona()
         self.mostra_stats()
 
     def applica_periodo_recente(self, event=None):
@@ -285,64 +290,62 @@ class WheelPage(ttk.Frame):
         self.apri.state(['!disabled'])
 
     def apri_generatore(self):
-        scelta = self.elenco.selection()
-        if scelta:
-            self.selettore.set(self.variante(scelta[0]))
-            self.seleziona()
-            self.tabs.select(1)
+        self.tabs.select(1)
 
-    def seleziona(self, event=None):
-        self.ticket = self.lotti.get(self.chiave())
-        self.pagina = 0
-        self.mostra_pagina(0)
-        r = self.attivi.get(self.selettore.get())
-        if not r:
-            self.dettaglio.configure(text='Nessun trigger attivo per il prossimo concorso.' if self.lotto else 'Caricamento trigger…')
-            self.pool_label.configure(text='—')
-            self.modalita.configure(text='')
-            self.genera.state(['disabled'])
-            return
-        self.genera.state(['!disabled'])
-        self.dettaglio.configure(text=f"Sempre attivo · Tredicina aggiornata il {r['Attivazione']:%d/%m/%Y}" if r['Sempre_attivo'] else f"Attivazione {r['Attivazione']:%d/%m/%Y}     ·     Prossimo colpo {r['Osservati']+1} di 9")
-        self.pool_label.configure(text=numeri(map(int,r['Pool'].split())))
-        self.modalita.configure(text='I due numeri restano fissi. Gli altri quattro sono estratti dagli altri 88 numeri.' if r['Soglia']==1
-                               else 'Ogni sestina contiene sei numeri estratti dai tredici del metodo.')
-
-    def chiave(self):
-        nome = self.selettore.get()
-        r = self.attivi.get(nome)
-        return (nome, r['Attivazione'], r['Pool']) if r else None
+    def mostra_attivi_generatore(self):
+        self.elenco_generatore.delete(*self.elenco_generatore.get_children())
+        for i, (nome, r) in enumerate(sorted(self.attivi.items())):
+            validita = 'Sempre attivo' if r['Sempre_attivo'] else f"{r['Osservati']+1}/9"
+            self.elenco_generatore.insert('', 'end', values=(nome, validita,
+                ' '.join(f'{n:02}' for n in map(int, r['Pool'].split()))),
+                tags=('chiaro',) if i%2==0 else ())
+        n = len(self.attivi)
+        self.riepilogo_attivi.configure(text=f'{n} metodi attivi per il prossimo concorso.'
+                                         if n else 'Nessun trigger attivo per il prossimo concorso.')
+        self.genera.state(['!disabled' if n else 'disabled'])
+        self.scrivi_sestine('')
+        self.contatore.configure(text='Scegli quante sestine generare per ciascun trigger.')
 
     def genera_sestine(self):
-        r = self.attivi.get(self.selettore.get())
-        if not r:
+        if not self.attivi:
             return
         try:
             n = int(self.quantita.get())
+            if n < 1:
+                raise ValueError
         except ValueError:
-            messagebox.showerror('Quantità','Inserisci un numero intero.',parent=self)
+            messagebox.showerror('Quantità', 'Inserisci un numero intero maggiore di zero.', parent=self)
             return
-        try:
-            self.ticket = Sestine(list(map(int,r['Pool'].split())), n)
-        except ValueError as exc:
-            messagebox.showerror('Quantità',str(exc),parent=self)
-            return
-        self.lotti[self.chiave()] = self.ticket
-        self.pagina = 0
-        self.mostra_pagina(0)
+        righe = []
+        for nome, r in sorted(self.attivi.items()):
+            try:
+                ticket = Sestine(list(map(int, r['Pool'].split())), n)
+            except ValueError as exc:
+                messagebox.showerror('Quantità', f'{nome}: {exc}', parent=self)
+                return
+            for i in range(n):
+                righe.append(f"{nome}: " + ' '.join(f'{v:02}' for v in ticket.riga(i)))
+        self.scrivi_sestine('\n'.join(righe))
+        self.contatore.configure(text=f'{len(righe)} sestine generate ({n} per ciascuno dei {len(self.attivi)} trigger).')
 
-    def mostra_pagina(self, delta):
-        self.sestine.delete(*self.sestine.get_children())
-        self.pagina += delta
-        totale = len(self.ticket.indici) if self.ticket else 0
-        start = self.pagina*50
-        stop = min(start+50,totale)
-        for i in range(start,stop):
-            self.sestine.insert('','end',values=(i+1,*[f'{n:02}' for n in self.ticket.riga(i)]),
-                                tags=('chiaro',) if i%2==0 else ())
-        self.contatore.configure(text=f'Sestine {start+1}–{stop} di {totale}' if totale else '')
-        self.indietro.state(['!disabled' if start else 'disabled'])
-        self.avanti.state(['!disabled' if stop<totale else 'disabled'])
+    def scrivi_sestine(self, testo):
+        self.sestine.configure(state='normal')
+        self.sestine.delete('1.0', 'end')
+        self.sestine.insert('1.0', testo)
+        self.sestine.configure(state='disabled')
+        self.sestine.yview_moveto(0)
+        self.copia.state(['!disabled' if testo else 'disabled'])
+
+    def seleziona_testo(self, event=None):
+        self.sestine.tag_add('sel', '1.0', 'end-1c')
+        return 'break'
+
+    def copia_sestine(self):
+        testo = self.sestine.get('1.0', 'end-1c')
+        if testo:
+            self.clipboard_clear()
+            self.clipboard_append(testo)
+            self.contatore.configure(text=f'{len(testo.splitlines())} sestine copiate negli appunti.')
 
     def mostra_stats(self,event=None):
         periodo = {'Tutto lo storico':'Overall','Dal luglio 2009':'New mode'}.get(self.periodo.get(),self.periodo.get())
